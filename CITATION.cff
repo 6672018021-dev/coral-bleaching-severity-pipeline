@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: Coral Bleaching Severity Pipeline
+message: If you use this repository, please cite it using the metadata below.
+type: software
+authors:
+  - family-names: Sangrat
+    given-names: Chawaphak
+    email: 6672018021@student.chula.ac.th
+repository-code: https://github.com/6672018021-dev/coral-bleaching-severity-pipeline
+license: MIT
+version: 1.0.0
+date-released: 2026-04-07

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laroc-chart"
+version = "1.0.0"
+description = "Automated coral bleaching severity estimation from underwater images using the CoralWatch Coral Health Chart."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "clip @ git+https://github.com/ultralytics/CLIP.git",
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "opencv-python",
+  "Pillow",
+  "PyYAML",
+  "scikit-image",
+  "torch",
+  "torchvision",
+  "transformers",
+  "ultralytics",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
