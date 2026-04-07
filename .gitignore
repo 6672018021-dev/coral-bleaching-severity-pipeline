@@ -12,7 +12,6 @@ models/
 
 reports/run_*/
 reports/aggressive_chart/
-reports/lt1_chart/
 reports/ablation_*/
 reports/debug_*.png
 reports/*_tmp.csv
