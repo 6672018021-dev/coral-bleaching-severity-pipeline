@@ -1,0 +1,33 @@
+canonical_size: 1400
+chart_min_inliers: 50
+chart_min_matches: 250
+chart_early_exit_inliers: 80
+chart_early_exit_ratio: 0.6
+max_chart_overlap_ratio: 0.10
+inner_roi_scale: 0.80
+winsorize_low_pct: 2.0
+winsorize_high_pct: 98.0
+measurement_max_pixels: 200000
+bootstrap_iterations: 64
+bootstrap_max_pixels: 20000
+measurement_random_seed: 42
+min_analysis_pixels: 500
+swatch_min_visible_fraction: 0.60
+swatch_nonblack_threshold: 0.02
+color_min_visible_swatches: 4
+color_outlier_delta_e: 18.0
+color_preview_max_dim: 512
+color_clip_penalty: 0.0
+color_transform_blend_alphas: [0.25, 0.5, 0.75]
+color_luminance_preserve_alphas: []
+chart_quality_max_delta_e_after: 10.0
+chart_quality_min_improvement: 1.0
+chart_quality_max_overhang_ratio: 0.02
+chart_fallback_quality_margin: 0.5
+seg_model_path: models/yolo_seg/yolo_seg_fold_0/weights/best.pt
+seg_conf: 0.01
+seg_device: cpu
+ensemble_iou_threshold: 0.3
+chart_reference_paths:
+  - coral_health_chart/coral_health_chart.png
+  - coral_health_chart/greyscale_coral_health_chart.png
