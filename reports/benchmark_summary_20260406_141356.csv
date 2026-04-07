@@ -1,0 +1,9 @@
+backend,variant,use_fast,runtime_mean_seconds,runtime_p50_seconds,runtime_p90_seconds,runtime_max_seconds,detector_mean_seconds,wall_total_seconds,wall_seconds_per_image,speedup_vs_baseline_x,category_changed_vs_baseline,score_changed_vs_baseline,hue_changed_vs_baseline,notes
+yolo_world,baseline,,6.266,6.218,10.713,13.610,0.875,,,1.00,0,0,0,Pre-optimization baseline
+yolo_world,optimized,,1.324,1.309,1.531,2.778,0.784,159.558,1.596,4.73,0,0,0,Current yolo_world report file
+grounding_dino,baseline,,9.935,9.864,17.104,20.433,0.720,,,1.00,0,0,0,Pre-optimization baseline
+grounding_dino,optimized_fast,true,1.318,1.306,1.571,2.362,0.650,169.903,1.699,7.54,5,1,4,Session benchmark result
+grounding_dino,optimized_slow,false,1.396,1.358,1.669,2.115,0.698,173.307,1.733,7.12,6,1,5,Current grounding_dino report file
+ensemble,baseline,,9.276,8.913,13.871,22.722,1.766,,,1.00,0,0,0,Pre-optimization baseline
+ensemble,optimized_fast,true,2.147,2.067,2.648,3.931,1.504,250.738,2.507,4.32,1,0,1,Session benchmark result
+ensemble,optimized_slow,false,2.032,2.002,2.276,3.278,1.455,237.654,2.377,4.57,1,0,1,Current ensemble report file

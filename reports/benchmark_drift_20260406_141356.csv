@@ -1,0 +1,14 @@
+backend,variant,comparison_target,image_id,pred_category_before,pred_category_after,pred_score_rounded_before,pred_score_rounded_after,pred_hue_before,pred_hue_after
+grounding_dino,optimized_fast,baseline,P8250073,D6,E6,6,6,D,E
+grounding_dino,optimized_fast,baseline,P8250092,E4,E5,4,5,E,E
+grounding_dino,optimized_fast,baseline,P8250104,E6,D6,6,6,E,D
+grounding_dino,optimized_fast,baseline,P8250114,E6,D6,6,6,E,D
+grounding_dino,optimized_fast,baseline,P8250193,E6,D6,6,6,E,D
+grounding_dino,optimized_slow,baseline,P8250037,B6,E6,6,6,B,E
+grounding_dino,optimized_slow,baseline,P8250073,D6,E6,6,6,D,E
+grounding_dino,optimized_slow,baseline,P8250092,E4,E5,4,5,E,E
+grounding_dino,optimized_slow,baseline,P8250104,E6,D6,6,6,E,D
+grounding_dino,optimized_slow,baseline,P8250114,E6,D6,6,6,E,D
+grounding_dino,optimized_slow,baseline,P8250193,E6,D6,6,6,E,D
+ensemble,optimized_fast,baseline,P8250090,D6,E6,6,6,D,E
+ensemble,optimized_slow,baseline,P8250090,D6,E6,6,6,D,E

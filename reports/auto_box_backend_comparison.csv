@@ -1,0 +1,2 @@
+shared_success_count,box_iou_mean,score_abs_diff_mean,severity_abs_diff_mean,hue_agreement_rate,category_agreement_rate,hue_pct_mae,score_pct_mae,runtime_ratio_grounding_over_yolo
+100,0.3027151757470087,0.4849935317462946,0.4849935317462946,0.77,0.59,0.08392671889237764,0.06365689122702163,0.9572375053794772

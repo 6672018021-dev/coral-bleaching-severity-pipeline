@@ -1,0 +1,4 @@
+backend,total_images,chart_detected_count,chart_detected_rate,coral_detected_count,coral_detected_rate,full_pipeline_success_count,full_pipeline_success_rate,mean_runtime_seconds,mean_detector_runtime_seconds
+grounding_dino,100,100,1.0,100,1.0,100,1.0,1.627861340835225,0.9314364170702174
+yolo_world,100,100,1.0,100,1.0,100,1.0,1.7005824904341715,1.0869502883264794
+ensemble,100,100,1.0,100,1.0,100,1.0,2.6694013161689507,2.0197482090606353
