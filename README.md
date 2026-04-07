@@ -17,6 +17,20 @@ The current mainline release includes:
 - CIELAB-based hue and score estimation with uncertainty metrics
 - evaluation summaries, benchmark outputs, and thesis figures
 
+## Visual Reference
+
+Coral Health Chart used as the in-scene color reference:
+
+<p align="center">
+  <img src="coral_health_chart/coral_health_chart.png" alt="CoralWatch Coral Health Chart" width="360">
+</p>
+
+Representative raw underwater images from the 100-image input dataset:
+
+<p align="center">
+  <img src="thesis_assets/auto_box/raw_dataset_overview.png" alt="Representative raw underwater images from the dataset" width="780">
+</p>
+
 ## Repository Layout
 
 - `src/laroc_chart/` — core Python package
