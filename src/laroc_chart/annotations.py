@@ -9,9 +9,6 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from .constants import HUE_GROUPS, SCORE_LEVELS
-
-
 def iter_image_paths(raw_dataset_dir: str | Path, extensions: Iterable[str]) -> list[Path]:
     raw_dataset_dir = Path(raw_dataset_dir)
     valid = {ext.lower() for ext in extensions}

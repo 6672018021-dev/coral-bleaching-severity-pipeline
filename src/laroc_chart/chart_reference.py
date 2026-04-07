@@ -11,7 +11,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 from skimage.color import rgb2lab
 
-from .constants import HUE_GROUPS, SCORE_LEVELS
+from .constants import SCORE_LEVELS
 
 
 def _cell_bounds(row: int, col: int, size: int, grid_size: int, margin: float) -> tuple[int, int, int, int]:

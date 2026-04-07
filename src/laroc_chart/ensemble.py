@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 import numpy as np
 
 from .auto_box import BoxSelection, box_chart_overlap_ratio, box_iou, polygon_center
