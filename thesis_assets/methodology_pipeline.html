@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figure 4.1 - Full Pipeline Overview</title>
+<style>
+  :root {
+    --ink: #18222f;
+    --muted: #5f6f80;
+    --panel: rgba(255, 255, 255, 0.82);
+    --panel-strong: rgba(255, 255, 255, 0.92);
+    --line: rgba(34, 67, 100, 0.18);
+    --shadow: 0 28px 70px rgba(23, 43, 68, 0.16);
+    --radius: 26px;
+    --phase1: #3f7fbc;
+    --phase1-soft: rgba(63, 127, 188, 0.14);
+    --phase2: #16856d;
+    --phase2-soft: rgba(22, 133, 109, 0.14);
+    --phase3: #6556d7;
+    --phase3-soft: rgba(101, 86, 215, 0.14);
+    --phase4: #d96f45;
+    --phase4-soft: rgba(217, 111, 69, 0.14);
+    --gold: #d6a649;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at top left, rgba(52, 122, 181, 0.18), transparent 34%),
+      radial-gradient(circle at top right, rgba(24, 133, 109, 0.12), transparent 26%),
+      linear-gradient(180deg, #f7fbff 0%, #eef6f7 46%, #fef7f2 100%);
+    overflow-x: hidden;
+  }
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  body::before {
+    width: 340px;
+    height: 340px;
+    top: -120px;
+    right: -80px;
+    background: radial-gradient(circle, rgba(100, 175, 225, 0.28), transparent 72%);
+  }
+
+  body::after {
+    width: 320px;
+    height: 320px;
+    bottom: -120px;
+    left: -80px;
+    background: radial-gradient(circle, rgba(237, 160, 113, 0.24), transparent 74%);
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 44px 28px 72px;
+  }
+
+  .hero {
+    max-width: 980px;
+    margin: 0 auto 34px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid rgba(34, 67, 100, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(40, 71, 104, 0.08);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--phase2), var(--phase1));
+  }
+
+  h1 {
+    margin: 18px 0 14px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    margin: 0 auto;
+    max-width: 860px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .signal-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .signal-pill {
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(40, 71, 104, 0.12);
+    color: var(--ink);
+    font-size: 0.92rem;
+    box-shadow: 0 10px 22px rgba(40, 71, 104, 0.06);
+  }
+
+  .signal-pill strong {
+    color: #274868;
+  }
+
+  .pipeline {
+    position: relative;
+    margin-top: 30px;
+    padding: 18px 0 28px;
+  }
+
+  .pipeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      rgba(63, 127, 188, 0.28) 0%,
+      rgba(22, 133, 109, 0.34) 34%,
+      rgba(101, 86, 215, 0.34) 66%,
+      rgba(217, 111, 69, 0.32) 100%
+    );
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 42px;
+    align-items: start;
+    margin: 0 0 40px;
+  }
+
+  .stage.left .card {
+    grid-column: 1;
+  }
+
+  .stage.right .card {
+    grid-column: 2;
+  }
+
+  .spacer {
+    min-height: 1px;
+  }
+
+  .node {
+    position: absolute;
+    left: 50%;
+    top: 34px;
+    width: 24px;
+    height: 24px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid currentColor;
+    box-shadow: 0 12px 28px rgba(45, 66, 91, 0.12);
+    z-index: 2;
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--panel);
+    border: 1px solid rgba(31, 58, 83, 0.1);
+    box-shadow: var(--shadow);
+    padding: 26px 26px 24px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: rise 640ms ease both;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 7px;
+    background: linear-gradient(90deg, currentColor 0%, rgba(255, 255, 255, 0.55) 100%);
+    opacity: 0.9;
+  }
+
+  .stage.left .card::after,
+  .stage.right .card::after {
+    content: "";
+    position: absolute;
+    top: 42px;
+    width: 42px;
+    height: 2px;
+    background: linear-gradient(90deg, currentColor, rgba(34, 67, 100, 0.18));
+    opacity: 0.55;
+  }
+
+  .stage.left .card::after {
+    right: -42px;
+  }
+
+  .stage.right .card::after {
+    left: -42px;
+  }
+
+  .phase-1 {
+    color: var(--phase1);
+  }
+
+  .phase-2 {
+    color: var(--phase2);
+  }
+
+  .phase-3 {
+    color: var(--phase3);
+  }
+
+  .phase-4 {
+    color: var(--phase4);
+  }
+
+  .phase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(40, 71, 104, 0.08);
+  }
+
+  .phase-label .num {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: currentColor;
+    font-size: 0.9rem;
+    line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .phase-role {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .card h2 {
+    margin: 8px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.68;
+    font-size: 1rem;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .mini-card {
+    padding: 16px 16px 15px;
+    border-radius: 18px;
+    border: 1px solid rgba(35, 63, 90, 0.08);
+    background: var(--panel-strong);
+    box-shadow: 0 12px 28px rgba(24, 43, 68, 0.06);
+  }
+
+  .mini-card h3 {
+    margin: 0 0 7px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .mini-card p {
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .mini-card strong {
+    color: var(--ink);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .badge {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(31, 58, 83, 0.08);
+    color: var(--ink);
+    font-size: 0.84rem;
+    box-shadow: 0 8px 20px rgba(24, 43, 68, 0.05);
+  }
+
+  .phase-1 .mini-card {
+    background: linear-gradient(180deg, rgba(63, 127, 188, 0.08), rgba(255, 255, 255, 0.95));
+  }
+
+  .phase-2 .mini-card {
+    background: linear-gradient(180deg, rgba(22, 133, 109, 0.09), rgba(255, 255, 255, 0.95));
+  }
+
+  .phase-3 .mini-card {
+    background: linear-gradient(180deg, rgba(101, 86, 215, 0.09), rgba(255, 255, 255, 0.95));
+  }
+
+  .phase-4 .mini-card {
+    background: linear-gradient(180deg, rgba(217, 111, 69, 0.1), rgba(255, 255, 255, 0.95));
+  }
+
+  .measurement-surface {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(38, 55, 83, 0.08);
+    background:
+      radial-gradient(circle at top right, rgba(139, 121, 233, 0.1), transparent 36%),
+      rgba(255, 255, 255, 0.84);
+  }
+
+  .measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .flow-chip {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(101, 86, 215, 0.08);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .output-card {
+    position: relative;
+    margin: 6px auto 0;
+    max-width: 1020px;
+    padding: 26px 28px 24px;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at top left, rgba(84, 165, 122, 0.12), transparent 32%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 252, 248, 0.96));
+    border: 1px solid rgba(34, 83, 51, 0.12);
+    box-shadow: 0 26px 68px rgba(18, 53, 32, 0.12);
+  }
+
+  .output-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 7px;
+    border-radius: 28px 28px 0 0;
+    background: linear-gradient(90deg, #4c9d72 0%, #d6a649 100%);
+  }
+
+  .output-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(28, 64, 41, 0.1);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #2c5a41;
+  }
+
+  .output-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .output-item {
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(25, 55, 36, 0.08);
+    box-shadow: 0 10px 24px rgba(20, 52, 35, 0.06);
+  }
+
+  .output-item h3 {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    color: #1f5137;
+  }
+
+  .output-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .footnote {
+    margin: 22px auto 0;
+    max-width: 920px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stage:nth-child(1) .card { animation-delay: 40ms; }
+  .stage:nth-child(2) .card { animation-delay: 120ms; }
+  .stage:nth-child(3) .card { animation-delay: 200ms; }
+  .stage:nth-child(4) .card { animation-delay: 280ms; }
+  .output-card { animation: rise 720ms ease 340ms both; }
+
+  @media (max-width: 980px) {
+    .pipeline::before {
+      left: 19px;
+      transform: none;
+    }
+
+    .stage {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 28px;
+      padding-left: 48px;
+    }
+
+    .stage.left .card,
+    .stage.right .card {
+      grid-column: 1;
+    }
+
+    .spacer {
+      display: none;
+    }
+
+    .node {
+      left: 8px;
+      transform: none;
+      top: 28px;
+    }
+
+    .stage.left .card::after,
+    .stage.right .card::after {
+      left: -42px;
+      right: auto;
+    }
+
+    .mini-grid,
+    .measurement-grid,
+    .output-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .page {
+      padding: 28px 16px 42px;
+    }
+
+    .card,
+    .output-card {
+      padding: 22px 18px 20px;
+      border-radius: 22px;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .lede {
+      font-size: 0.98rem;
+    }
+
+    .card h2 {
+      font-size: 1.42rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .output-card {
+      animation: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Figure 4.1 • Full Pipeline Overview</div>
+      <h1>Automated Coral Bleaching Severity Estimation<br>Using an In-Scene Coral Health Chart</h1>
+      <p class="lede">
+        A four-phase pipeline that transforms a raw underwater image into a
+        chart-referenced coral bleaching measurement with uncertainty, reliability,
+        and evaluation outputs suitable for thesis analysis.
+      </p>
+      <div class="signal-bar">
+        <div class="signal-pill"><strong>Input:</strong> Raw underwater image + Coral Health Chart</div>
+        <div class="signal-pill"><strong>Target:</strong> Hue, score, category, confidence, evaluation evidence</div>
+      </div>
+    </header>
+
+    <section class="pipeline" aria-label="Four-phase pipeline">
+      <article class="stage left phase-1">
+        <div class="node" aria-hidden="true"></div>
+        <section class="card">
+          <div class="phase-label"><span class="num">1</span> Phase 1</div>
+          <div class="phase-role">Foundation</div>
+          <h2>Data Preparation</h2>
+          <p>
+            Establish the dataset registry and extract the canonical chart references that
+            anchor both color correction and final coral-health measurement.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>Dataset indexing</h3>
+              <p><strong>100 images</strong> are registered into <code>image_index.csv</code> for reproducible pipeline execution.</p>
+            </div>
+            <div class="mini-card">
+              <h3>Chart reference extraction</h3>
+              <p><strong>24 swatches</strong> from <code>B1-E6</code> are converted into canonical <strong>CIELAB</strong> references.</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">Image registry</span>
+            <span class="badge">CoralWatch swatch table</span>
+            <span class="badge">CIELAB reference space</span>
+          </div>
+        </section>
+        <div class="spacer" aria-hidden="true"></div>
+      </article>
+
+      <article class="stage right phase-2">
+        <div class="node" aria-hidden="true"></div>
+        <div class="spacer" aria-hidden="true"></div>
+        <section class="card">
+          <div class="phase-label"><span class="num">2</span> Phase 2</div>
+          <div class="phase-role">Automated Image Processing</div>
+          <h2>Chart-Guided Image Understanding</h2>
+          <p>
+            Detect the in-scene chart, correct underwater color distortion, localize the target
+            coral, and isolate a cleaner ROI before any bleaching measurement is attempted.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>2.1 Chart detection</h3>
+              <p><strong>SIFT/ORB</strong> feature matching, <strong>RANSAC</strong> homography, and fallback support recover chart geometry.</p>
+            </div>
+            <div class="mini-card">
+              <h3>2.2 Color correction</h3>
+              <p>Visible swatches are matched to the reference chart to fit a <strong>linear RGB transform</strong> with adaptive Delta E filtering.</p>
+            </div>
+            <div class="mini-card">
+              <h3>2.3 Coral detection</h3>
+              <p><strong>Grounding DINO</strong> and <strong>YOLO-World</strong> act as the primary detection backends for target coral localization.</p>
+            </div>
+            <div class="mini-card">
+              <h3>2.4 ROI extraction</h3>
+              <p>Detection boxes are refined using <strong>ROI shrink</strong>, chart exclusion, optional segmentation masks, and <strong>CIELAB</strong> conversion.</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">Chart-driven calibration</span>
+            <span class="badge">Dual detection backends</span>
+            <span class="badge">Cleaner coral pixels</span>
+          </div>
+        </section>
+      </article>
+
+      <article class="stage left phase-3">
+        <div class="node" aria-hidden="true"></div>
+        <section class="card">
+          <div class="phase-label"><span class="num">3</span> Phase 3</div>
+          <div class="phase-role">Scientific Core</div>
+          <h2>Bleaching Severity Measurement</h2>
+          <p>
+            The color-corrected coral ROI is measured through a two-branch design that separates
+            hue identity from severity scoring while preserving the structure of the Coral Health Chart.
+          </p>
+          <div class="measurement-surface">
+            <div class="measurement-grid">
+              <div class="mini-card">
+                <h3>3.1 Hue branch</h3>
+                <p><strong>a*b*</strong> chromaticity is compared to the <strong>B/C/D/E</strong> centroids to estimate dominant hue and composition percentages.</p>
+              </div>
+              <div class="mini-card">
+                <h3>3.2 Score branch</h3>
+                <p><strong>L*</strong> lightness is interpolated against the selected hue column to estimate a continuous bleaching score from <strong>1.0-6.0</strong>.</p>
+              </div>
+            </div>
+            <div class="flow-chip">
+              <strong>3.3 Final prediction + uncertainty:</strong>
+              combine hue, score, category, bleaching severity, bootstrap confidence intervals,
+              entropy, and reliability indicators into a chart-referenced output.
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">Hue from chromaticity</span>
+            <span class="badge">Score from lightness</span>
+            <span class="badge">Uncertainty-aware output</span>
+          </div>
+        </section>
+        <div class="spacer" aria-hidden="true"></div>
+      </article>
+
+      <article class="stage right phase-4">
+        <div class="node" aria-hidden="true"></div>
+        <div class="spacer" aria-hidden="true"></div>
+        <section class="card">
+          <div class="phase-label"><span class="num">4</span> Phase 4</div>
+          <div class="phase-role">Validation and Reporting</div>
+          <h2>Evaluation</h2>
+          <p>
+            Assess both the behavior of the health measurement itself and the engineering quality
+            of the pipeline, with current emphasis on stability, agreement, and tracked evidence.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <h3>4.1 Coral-level evaluation</h3>
+              <p>Use the current <strong>20-image preliminary expert-labeled subset</strong> plus robustness, monotonicity, and backend agreement analysis.</p>
+            </div>
+            <div class="mini-card">
+              <h3>4.2 Model-level evaluation</h3>
+              <p>Track detection coverage, end-to-end completion, Delta E quality, runtime, and supporting detector metrics.</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">Coverage</span>
+            <span class="badge">Perturbation robustness</span>
+            <span class="badge">Monotonicity</span>
+            <span class="badge">Backend comparison</span>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <section class="output-card" aria-label="Pipeline output">
+      <div class="output-label">Output Layer</div>
+      <div class="output-grid">
+        <div class="output-item">
+          <h3>Predicted hue</h3>
+          <p><code>B / C / D / E</code> with hue composition percentages.</p>
+        </div>
+        <div class="output-item">
+          <h3>Predicted score</h3>
+          <p>Continuous score from <code>1.0-6.0</code> and derived bleaching severity.</p>
+        </div>
+        <div class="output-item">
+          <h3>Predicted category</h3>
+          <p>Final chart-referenced label such as <code>D5</code>.</p>
+        </div>
+        <div class="output-item">
+          <h3>Confidence package</h3>
+          <p>Bootstrap CI, entropy, composite confidence, and reliability flag.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">
+      Presentation-safe interpretation: the strongest current evidence supports end-to-end coverage,
+      engineering stability, and chart-referenced measurement structure; label-based validation remains
+      preliminary and should be framed conservatively.
+    </p>
+  </main>
+</body>
+</html>

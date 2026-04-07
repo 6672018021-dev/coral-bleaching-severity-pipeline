@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figure 4.1 - Full Pipeline Overview (Vertical)</title>
+<style>
+  :root {
+    --bg-top: #f7fafc;
+    --bg-bottom: #eef3f6;
+    --ink: #1f2d3a;
+    --muted: #5f6f7d;
+    --line: #c8d3dc;
+    --panel: rgba(255, 255, 255, 0.95);
+    --shadow: 0 16px 40px rgba(31, 45, 58, 0.08);
+    --phase1: #2f6fb3;
+    --phase2: #1d7b67;
+    --phase3: #5f53c8;
+    --phase4: #c9673f;
+    --output: #3c7b55;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 44px 20px 72px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .header h1 {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+  }
+
+  .header p {
+    margin: 0 auto;
+    max-width: 860px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .figure-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .diagram {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 10px 0 12px;
+  }
+
+  .diagram::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 80px;
+    bottom: 80px;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      rgba(47, 111, 179, 0.25) 0%,
+      rgba(29, 123, 103, 0.25) 33%,
+      rgba(95, 83, 200, 0.25) 66%,
+      rgba(201, 103, 63, 0.25) 100%
+    );
+    border-radius: 999px;
+    z-index: 0;
+  }
+
+  .flow-block {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 760px);
+    margin: 0 auto 22px;
+  }
+
+  .connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0 20px;
+    color: var(--muted);
+  }
+
+  .connector .dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid currentColor;
+    background: #fff;
+  }
+
+  .connector .arrow {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .io-card,
+  .phase-card,
+  .output-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .io-card,
+  .output-card {
+    padding: 18px 22px;
+    text-align: center;
+  }
+
+  .io-label,
+  .output-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .io-card p,
+  .output-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .phase-card {
+    overflow: hidden;
+  }
+
+  .phase-top {
+    padding: 18px 24px 0;
+  }
+
+  .phase-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px 7px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .phase-tag .num {
+    width: 26px;
+    height: 26px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1;
+  }
+
+  .phase-body {
+    padding: 14px 24px 22px;
+  }
+
+  .phase-body h2 {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    line-height: 1.15;
+  }
+
+  .phase-body p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .phase-list {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .phase-list li + li {
+    margin-top: 4px;
+  }
+
+  .phase-1 {
+    border-top: 6px solid var(--phase1);
+  }
+
+  .phase-1 .phase-tag,
+  .phase-1 .num {
+    color: var(--phase1);
+  }
+
+  .phase-1 .num {
+    background: var(--phase1);
+    color: #fff;
+  }
+
+  .phase-2 {
+    border-top: 6px solid var(--phase2);
+  }
+
+  .phase-2 .phase-tag,
+  .phase-2 .num {
+    color: var(--phase2);
+  }
+
+  .phase-2 .num {
+    background: var(--phase2);
+    color: #fff;
+  }
+
+  .phase-3 {
+    border-top: 6px solid var(--phase3);
+  }
+
+  .phase-3 .phase-tag,
+  .phase-3 .num {
+    color: var(--phase3);
+  }
+
+  .phase-3 .num {
+    background: var(--phase3);
+    color: #fff;
+  }
+
+  .phase-4 {
+    border-top: 6px solid var(--phase4);
+  }
+
+  .phase-4 .phase-tag,
+  .phase-4 .num {
+    color: var(--phase4);
+  }
+
+  .phase-4 .num {
+    background: var(--phase4);
+    color: #fff;
+  }
+
+  .output-card {
+    border-top: 6px solid var(--output);
+  }
+
+  .output-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    text-align: left;
+  }
+
+  .output-item {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .output-item h3 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: #29553d;
+  }
+
+  .output-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .note {
+    max-width: 820px;
+    margin: 22px auto 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .page {
+      padding: 28px 14px 44px;
+    }
+
+    .diagram::before {
+      left: 24px;
+      transform: none;
+    }
+
+    .flow-block {
+      width: 100%;
+      padding-left: 46px;
+    }
+
+    .connector {
+      align-items: flex-start;
+      padding-left: 14px;
+    }
+
+    .output-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="figure-label">Figure 4.1 • Full Pipeline Overview (4 Phases)</div>
+      <h1>Automated Coral Bleaching Severity Estimation Pipeline</h1>
+      <p>
+        A formal top-down overview of the methodology, from raw underwater input
+        to chart-referenced coral bleaching output and evaluation.
+      </p>
+    </header>
+
+    <section class="diagram" aria-label="Vertical pipeline diagram">
+      <div class="flow-block">
+        <div class="io-card">
+          <div class="io-label">Input</div>
+          <p>Raw underwater image with an in-scene Coral Health Chart</p>
+        </div>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="dot" style="color: var(--phase1);"></div>
+        <div class="arrow">↓</div>
+      </div>
+
+      <div class="flow-block">
+        <article class="phase-card phase-1">
+          <div class="phase-top">
+            <div class="phase-tag"><span class="num">1</span> Phase 1</div>
+          </div>
+          <div class="phase-body">
+            <h2>Data Preparation</h2>
+            <p>Prepare the data registry and establish the reference chart values used throughout the pipeline.</p>
+            <ul class="phase-list">
+              <li>Index the 100-image dataset</li>
+              <li>Extract 24 Coral Health Chart swatch references</li>
+              <li>Build the chart-referenced CIELAB baseline</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="dot" style="color: var(--phase2);"></div>
+        <div class="arrow">↓</div>
+      </div>
+
+      <div class="flow-block">
+        <article class="phase-card phase-2">
+          <div class="phase-top">
+            <div class="phase-tag"><span class="num">2</span> Phase 2</div>
+          </div>
+          <div class="phase-body">
+            <h2>Automated Image Processing</h2>
+            <p>Use the in-scene chart to support image calibration, coral localization, and ROI preparation.</p>
+            <ul class="phase-list">
+              <li>Chart detection and geometric recovery</li>
+              <li>Chart-based underwater color correction</li>
+              <li>Coral detection and ROI extraction</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="dot" style="color: var(--phase3);"></div>
+        <div class="arrow">↓</div>
+      </div>
+
+      <div class="flow-block">
+        <article class="phase-card phase-3">
+          <div class="phase-top">
+            <div class="phase-tag"><span class="num">3</span> Phase 3</div>
+          </div>
+          <div class="phase-body">
+            <h2>Bleaching Severity Measurement</h2>
+            <p>Measure coral condition through a chart-referenced two-branch design in CIELAB color space.</p>
+            <ul class="phase-list">
+              <li>Hue estimation from <code>a*b*</code> chromaticity</li>
+              <li>Score estimation from <code>L*</code> conditioned on hue</li>
+              <li>Prediction, uncertainty, and reliability outputs</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="dot" style="color: var(--phase4);"></div>
+        <div class="arrow">↓</div>
+      </div>
+
+      <div class="flow-block">
+        <article class="phase-card phase-4">
+          <div class="phase-top">
+            <div class="phase-tag"><span class="num">4</span> Phase 4</div>
+          </div>
+          <div class="phase-body">
+            <h2>Evaluation</h2>
+            <p>Assess both the engineering behavior of the pipeline and the quality of the resulting measurement.</p>
+            <ul class="phase-list">
+              <li>Coverage and full-pipeline completion</li>
+              <li>Perturbation robustness and monotonicity</li>
+              <li>Backend comparison and preliminary labeled-subset analysis</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="connector" aria-hidden="true">
+        <div class="dot" style="color: var(--output);"></div>
+        <div class="arrow">↓</div>
+      </div>
+
+      <div class="flow-block">
+        <section class="output-card">
+          <div class="output-label">Output</div>
+          <p>Chart-referenced coral bleaching measurement package</p>
+          <div class="output-grid">
+            <div class="output-item">
+              <h3>Hue</h3>
+              <p>B / C / D / E</p>
+            </div>
+            <div class="output-item">
+              <h3>Score</h3>
+              <p>Continuous score from 1.0 to 6.0</p>
+            </div>
+            <div class="output-item">
+              <h3>Category</h3>
+              <p>Final chart-based label</p>
+            </div>
+            <div class="output-item">
+              <h3>Confidence</h3>
+              <p>CI, entropy, and reliability flag</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <p class="note">
+      This version is intentionally simplified for formal presentation use:
+      one vertical flow, four main phases, and only the highest-level methodological elements.
+    </p>
+  </main>
+</body>
+</html>

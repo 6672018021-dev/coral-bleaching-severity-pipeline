@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figure 4.1 - Full Pipeline Overview (Minimal)</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --panel: #ffffff;
+    --ink: #1f2d3a;
+    --muted: #607080;
+    --line: #d7dee6;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f7fafc 0%, #eef3f6 100%);
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 56px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .figure-label {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 14px 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    line-height: 1.14;
+  }
+
+  .sub {
+    margin: 0 auto;
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .diagram-shell {
+    margin-top: 26px;
+    padding: 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 42px rgba(31, 45, 58, 0.08);
+  }
+
+  .mermaid {
+    display: flex;
+    justify-content: center;
+  }
+
+  .note {
+    margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="figure-label">Figure 4.1 • Full Pipeline Overview (Minimal)</div>
+      <h1>Automated Coral Bleaching Severity Estimation Pipeline</h1>
+      <p class="sub">
+        Simplified top-down methodology overview for formal presentation use.
+      </p>
+    </header>
+
+    <section class="diagram-shell">
+      <pre class="mermaid">
+flowchart TD
+    A["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Input</div><div style='margin-top:6px;font-size:17px'>Raw underwater image + in-scene Coral Health Chart</div></div>"]
+
+    B["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Phase 1</div><div style='margin-top:4px;font-size:22px;font-weight:700'>Data&nbsp;Preparation</div><div style='margin-top:12px;font-size:16px;line-height:1.8'>Image indexing<br/>Chart reference extraction</div></div>"]
+
+    C["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Phase 2</div><div style='margin-top:4px;font-size:22px;font-weight:700'>Automated&nbsp;Image&nbsp;Processing</div><div style='margin-top:12px;font-size:16px;line-height:1.8'>Chart detection<br/>Color correction<br/>Coral detection and ROI extraction</div></div>"]
+
+    D["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Phase 3</div><div style='margin-top:4px;font-size:22px;font-weight:700'>Bleaching&nbsp;Severity&nbsp;Measurement</div><div style='margin-top:12px;font-size:16px;line-height:1.8'>Hue branch<br/>Score branch<br/>Uncertainty and confidence</div></div>"]
+
+    E["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Phase 4</div><div style='margin-top:4px;font-size:22px;font-weight:700'>Evaluation</div><div style='margin-top:12px;font-size:16px;line-height:1.8'>Coverage<br/>Robustness and monotonicity<br/>Backend and labeled-subset analysis</div></div>"]
+
+    F["<div style='width:560px;padding:8px 10px;text-align:center'><div style='font-size:20px;font-weight:800'>Output</div><div style='margin-top:6px;font-size:17px'>Hue + Score + Category + Confidence</div></div>"]
+
+    A --> B --> C --> D --> E --> F
+
+    classDef io fill:#ffffff,stroke:#7e909f,stroke-width:1.6px,color:#1f2d3a,font-size:18px;
+    classDef p1 fill:#eef5fc,stroke:#2f6fb3,stroke-width:2px,color:#1f2d3a,font-size:18px;
+    classDef p2 fill:#edf8f5,stroke:#1d7b67,stroke-width:2px,color:#1f2d3a,font-size:18px;
+    classDef p3 fill:#f1effd,stroke:#5f53c8,stroke-width:2px,color:#1f2d3a,font-size:18px;
+    classDef p4 fill:#fcf1eb,stroke:#c9673f,stroke-width:2px,color:#1f2d3a,font-size:18px;
+    classDef out fill:#f0f7f2,stroke:#3c7b55,stroke-width:2px,color:#1f2d3a,font-size:18px;
+
+    class A io;
+    class B p1;
+    class C p2;
+    class D p3;
+    class E p4;
+    class F out;
+      </pre>
+    </section>
+
+    <p class="note">
+      This version keeps one vertical flow and places each phase with its first-level subsections inside a single frame.
+    </p>
+  </main>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      securityLevel: 'loose',
+      themeVariables: {
+        fontFamily: 'Avenir Next, Segoe UI, Helvetica Neue, sans-serif',
+        primaryTextColor: '#1f2d3a',
+        lineColor: '#b7c4d0',
+        background: '#ffffff'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'linear',
+        nodeSpacing: 34,
+        rankSpacing: 34
+      }
+    });
+  </script>
+</body>
+</html>
