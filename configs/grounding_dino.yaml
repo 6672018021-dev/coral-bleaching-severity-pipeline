@@ -1,0 +1,7 @@
+model_id: IDEA-Research/grounding-dino-tiny
+device: mps
+use_fast: true
+prompt: "coral colony . hard coral . soft coral . coral head"
+box_threshold: 0.25
+text_threshold: 0.25
+max_candidates: 20

@@ -1,0 +1,15 @@
+model: yolov8s-worldv2.pt
+device: cpu
+vocabulary:
+  - coral colony
+  - hard coral
+  - coral
+  - reef
+score_threshold: 0.20
+fallback_thresholds:
+  - 0.05
+  - 0.01
+  - 0.005
+  - 0.001
+imgsz: 1280
+max_candidates: 20

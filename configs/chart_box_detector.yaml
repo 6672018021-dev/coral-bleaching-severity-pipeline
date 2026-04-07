@@ -1,0 +1,15 @@
+class_name: coral_chart
+model: yolo11n.pt
+dataset_name: chart_box_detector
+name_prefix: chart_box
+val_fraction: 0.2
+device: mps
+imgsz: 1280
+epochs: 80
+batch: 4
+patience: 20
+workers: 2
+conf: 0.01
+fallback_conf: 0.001
+crop_expand_scale: 1.25
+

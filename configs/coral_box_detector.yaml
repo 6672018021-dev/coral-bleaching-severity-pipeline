@@ -1,0 +1,13 @@
+class_name: target_coral
+model: yolo11n.pt
+dataset_name: coral_box_detector
+name_prefix: coral_box
+val_fraction: 0.2
+device: mps
+imgsz: 1280
+epochs: 100
+batch: 4
+patience: 25
+workers: 2
+conf: 0.01
+fallback_conf: 0.001

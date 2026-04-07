@@ -1,0 +1,43 @@
+paths:
+  raw_dataset_dir: raw_dataset
+  chart_assets_dir: coral_health_chart
+  annotations_dir: annotations
+  auto_box_corrected_dir: processed/auto_box/color_corrected
+  auto_box_rectified_dir: processed/auto_box/chart_rectified
+  detector_datasets_dir: processed/detector_datasets
+  models_dir: models
+  thesis_assets_dir: thesis_assets
+  auto_box_assets_dir: thesis_assets/auto_box
+
+files:
+  image_index: annotations/image_index.csv
+  chart_corners: annotations/chart_corners.csv
+  chart_corner_proposals: annotations/chart_corner_proposals.csv
+  health_labels: annotations/health_labels.csv
+  seed_images: annotations/seed_images.txt
+  chart_reference: annotations/chart_reference.csv
+  chart_reference_preview: thesis_assets/chart_reference_preview.png
+  auto_chart_detections: reports/auto_chart_detections.csv
+  auto_box_predictions_grounding_dino: reports/auto_box_predictions_grounding_dino.csv
+  auto_box_predictions_yolo_world: reports/auto_box_predictions_yolo_world.csv
+  auto_box_predictions_ensemble: reports/auto_box_predictions_ensemble.csv
+  auto_box_perturbations: reports/auto_box_perturbations.csv
+  auto_box_monotonicity: reports/auto_box_monotonicity.csv
+  auto_box_coverage_summary: reports/auto_box_coverage_summary.csv
+  auto_box_robustness_summary: reports/auto_box_robustness_summary.csv
+  auto_box_backend_comparison: reports/auto_box_backend_comparison.csv
+  color_correction_metrics: reports/color_correction_metrics.csv
+  chart_box_detector_predictions: reports/chart_box_detector_predictions.csv
+  coral_box_detector_predictions: reports/coral_box_detector_predictions.csv
+
+project:
+  random_seed: 42
+  image_extensions: [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"]
+  seed_mask_count: 25
+
+chart:
+  canonical_size: 1400
+  grid_size: 7
+  sample_margin: 0.18
+  grayscale_reference: coral_health_chart/greyscale_coral_health_chart.png
+  color_reference: coral_health_chart/coral_health_chart.png
